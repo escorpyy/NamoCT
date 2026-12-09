@@ -174,7 +174,7 @@ function setEditing(on){
 function startEdit(ev){
   if(editing)return;
   var click=null;if(ev&&ev.type==='dblclick'){var s=getSelection().toString().trim();click=s}
-  stop();$('panel').classList.add('hide');$('sp').classList.add('hide');$('pg').textContent='';
+  stop();$('panel').classList.add('hide');$('sp').classList.add('hide');$('qs').classList.add('hide');$('pg').textContent='';
   shift=0;flats=false;$('fl').textContent='#';$('capo').value=cur.capo;
   var sh=$('sheet'),x=sh.scrollLeft,y=sh.scrollTop;
   doc=expand(cur.text).join('\n');editStart=sheetText();undoStack=[];redoStack=[];issueAt=0;
