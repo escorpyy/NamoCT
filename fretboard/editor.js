@@ -168,13 +168,13 @@ function sheetText(){return doc.replace(/\n+$/,'')}
 function setEditing(on){
   editing=on;var sh=$('sheet');sh.classList.toggle('ed',on);
   if(on){sh.setAttribute('contenteditable','plaintext-only');sh.spellcheck=false}else sh.removeAttribute('contenteditable');
-  ['ie','tog'].forEach(function(i){$(i).classList.toggle('hide',on)});['is','ic'].forEach(function(i){$(i).classList.toggle('hide',!on)});$('ic').textContent='Undo';
+  $('ie').classList.toggle('hide',on);['song-switch','back','pages-menu','key-menu','play-menu','delay-menu','text-menu','beat-menu','edt','del'].forEach(function(i){$(i).classList.toggle('hide',on)});['is','ic'].forEach(function(i){$(i).classList.toggle('hide',!on)});$('ic').textContent='Undo';
   if(!on){sels=[];drawCursors();$('bar2').classList.add('hide')}
 }
 function startEdit(ev){
   if(editing)return;
   var click=null;if(ev&&ev.type==='dblclick'){var s=getSelection().toString().trim();click=s}
-  stop();$('panel').classList.add('hide');$('sp').classList.add('hide');$('qs').classList.add('hide');$('pg').textContent='';
+  stop();$('control-pop').classList.add('hide');$('switcher').classList.add('hide');$('sp').classList.add('hide');$('qs').classList.add('hide');$('pg').textContent='';
   shift=0;flats=false;$('fl').textContent='#';$('capo').value=cur.capo;
   var sh=$('sheet'),x=sh.scrollLeft,y=sh.scrollTop;
   doc=expand(cur.text).join('\n');editStart=sheetText();undoStack=[];redoStack=[];issueAt=0;
